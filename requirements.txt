@@ -1,0 +1,10 @@
+flask
+flask-cors
+flask-sqlalchemy
+googletrans==4.0.0-rc1
+pytesseract
+Pillow
+openai-whisper
+gTTS
+PyMuPDF
+fpdf
