@@ -4,7 +4,6 @@ import os
 from datetime import datetime
 
 from utils.translator import translate_text
-from utils.ocr import extract_text_from_image
 from utils.speech_to_text import speech_to_text
 from utils.text_to_speech import text_to_speech
 from utils.pdf_handler import extract_text_from_pdf, create_pdf
@@ -58,10 +57,8 @@ def upload():
 
     if file.filename.endswith('.pdf'):
         text = extract_text_from_pdf(path)
-    elif file.filename.lower().endswith(('.png', '.jpg', '.jpeg')):
-        text = extract_text_from_image(path)
     else:
-        return jsonify({'error': 'Unsupported file type'}), 400
+        return jsonify({'error': 'Only PDF supported for now'}), 400
 
     translated = translate_text(text, target_lang, source_lang)
 
